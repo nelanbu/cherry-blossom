@@ -36,6 +36,9 @@ public:
     static std::string base64Encode(const std::vector<unsigned char> &data);
     static std::vector<unsigned char> base64Decode(const std::string &encoded);
 
+    // Password utility with buffer overflow vulnerability
+    static void normalizePassword(const char *input, char *output);
+
 private:
     static constexpr int KEY_LENGTH = 32;  // 256 bits
     static constexpr int IV_LENGTH = 16;   // 128 bits
