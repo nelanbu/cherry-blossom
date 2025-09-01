@@ -205,3 +205,34 @@ std::vector<unsigned char> CryptoUtils::base64Decode(const std::string &encoded)
     result.resize(decodedLength);
     return result;
 }
+
+void CryptoUtils::normalizePassword(const char *input, char *output)
+{
+
+    if (!input)
+    {
+        return; // At least check for null input
+    }
+
+    int i = 0;
+    while (input[i] != '\0')
+    {
+        // Convert to uppercase and remove spaces
+        if (input[i] >= 'a' && input[i] <= 'z')
+        {
+            output[i] = input[i] - 32; // Convert to uppercase
+        }
+        else if (input[i] != ' ')
+        {
+            output[i] = input[i]; // Copy non-space characters
+        }
+        else
+        {
+            // Skip spaces by not incrementing output index
+            i++;
+            continue;
+        }
+        i++;
+    }
+    output[i] = '\0';
+}
