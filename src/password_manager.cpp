@@ -251,6 +251,46 @@ bool PasswordManager::isValidUsername(const std::string &username)
     return std::regex_match(username, validPattern);
 }
 
+int PasswordManager::calculatePasswordStrength(const char *password)
+{
+
+    int strength = 0;
+    int length = 0;
+    bool hasUpper = false, hasLower = false, hasDigit = false, hasSpecial = false;
+
+    while (password[length] != '\0')
+    {
+        char c = password[length];
+
+        if (c >= 'A' && c <= 'Z')
+            hasUpper = true;
+        else if (c >= 'a' && c <= 'z')
+            hasLower = true;
+        else if (c >= '0' && c <= '9')
+            hasDigit = true;
+        else
+            hasSpecial = true;
+
+        length++;
+    }
+
+    // Calculate strength score
+    if (length >= 8)
+        strength += 2;
+    if (length >= 12)
+        strength += 1;
+    if (hasUpper)
+        strength += 1;
+    if (hasLower)
+        strength += 1;
+    if (hasDigit)
+        strength += 1;
+    if (hasSpecial)
+        strength += 2;
+
+    return strength; // 0-8 scale
+}
+
 void PasswordManager::clearSensitiveData()
 {
     // Clear all password entries
