@@ -39,6 +39,7 @@ public:
     // Validation
     static bool isValidServiceName(const std::string &service);
     static bool isValidUsername(const std::string &username);
+    static int calculatePasswordStrength(const char *password);
 
     // Security
     void clearSensitiveData();
